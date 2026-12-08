@@ -1,60 +1,57 @@
 const fs = require("fs");
 const path = require("path");
-const { execFileSync } = require("child_process");
-const files = require("./project-files");
-
-const root = __dirname;
+const { add, subtract, displayResult } = require("./calculator");
 
 const folders = ["html", "static"];
 
-for (const folder of folders) {
-  fs.mkdirSync(path.join(root, folder), { recursive: true });
+async function createFolder(folderName) {
+  const folderPath = path.join(__dirname, folderName);
+  await fs.promises.mkdir(folderPath, { recursive: true });
+  console.log("Papka yaratildi:", folderPath);
 }
 
-for (const [relativePath, content] of Object.entries(files)) {
-  const filePath = path.join(root, relativePath);
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, content, "utf8");
+async function main() {
+  for (const folder of folders) {
+    await createFolder(folder);
+  }
+
+  const firstNumber = 24;
+  const secondNumber = 8;
+  displayResult("Yig'indi", add(firstNumber, secondNumber));
+  displayResult("Ayirma", subtract(firstNumber, secondNumber));
+
+  const inputPath = path.join(__dirname, "input.txt");
+  const text = fs.readFileSync(inputPath, "utf8");
+  console.log("Fayldan o'qildi:", text);
+
+  const greetingPath = path.join(__dirname, "salom.txt");
+  fs.writeFileSync(greetingPath, "Salom, dunyo!", "utf8");
+  console.log("Yangi faylga yozildi:", greetingPath);
+
+  const randomNumbers = Array.from(
+    { length: 10 },
+    () => Math.floor(Math.random() * 10)
+  );
+  const numbersBuffer = Buffer.from(randomNumbers.join(", "), "utf8");
+  const bufferPath = path.join(__dirname, "numbers-buffer.txt");
+  fs.writeFileSync(bufferPath, numbersBuffer);
+
+  const savedBuffer = fs.readFileSync(bufferPath);
+  console.log("Tasodifiy sonlar:", savedBuffer.toString("utf8"));
 }
 
-function git(args, options = {}) {
-  return execFileSync("git", args, {
-    cwd: root,
-    encoding: "utf8",
-    stdio: options.quiet ? "pipe" : "inherit",
-  });
+main().catch((error) => {
+  console.error("Dasturda xatolik:", error);
+  process.exitCode = 1;
+});
+
+async function createTestingFolders() {
+  for (const folder of ["__mocks__", "__tests__"]) {
+    await createFolder(folder);
+  }
 }
 
-try {
-  git(["rev-parse", "--is-inside-work-tree"], { quiet: true });
-} catch {
-  git(["init"], { quiet: true });
-}
-
-try {
-  git(["config", "user.email"], { quiet: true });
-} catch {
-  git(["config", "user.email", "copilot@example.com"]);
-  git(["config", "user.name", "Copilot"]);
-}
-
-git(["add", "--all"]);
-
-try {
-  git([
-    "diff",
-    "--cached",
-    "--quiet",
-  ], { quiet: true });
-
-  console.log("O'zgarish yo'q. Git commit yaratilmaydi.");
-} catch {
-  git([
-    "commit",
-    "-m",
-    "Create lesson project files",
-    "-m",
-    "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
-  ]);
-  console.log("Barcha papka va fayllar yaratildi va commit qilindi.");
-}
+createTestingFolders().catch((error) => {
+  console.error("Test papkalarini yaratishda xatolik:", error);
+  process.exitCode = 1;
+});

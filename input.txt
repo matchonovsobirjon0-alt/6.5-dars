@@ -1,0 +1,1 @@
+Bu matn fs.readFileSync yordamida o'qiladi.
