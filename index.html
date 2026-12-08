@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node.js darsligi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="lesson">
+    <section>
+      <h1>1. Modul Tahlili:</h1>
+      <ul>
+        <li>
+          O‘zingizning local modulingizni yarating. Modulingizda quyidagi funksiyalarni
+          o‘z ichiga olishi kerak:
+          <ul class="nested-list">
+            <li>Sonlarni qo‘shish.</li>
+            <li>Sonlarni ayirish.</li>
+            <li>Natijalarni ekranga chiqarish.</li>
+          </ul>
+        </li>
+        <li>
+          Modulingizni alohida faylda yarating va
+          <code>require</code>
+          yordamida asosiy faylda foydalaning.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h1>2. Asosiy Modullar Bilan Ishlash:</h1>
+      <ul>
+        <li>
+          <code>fs</code>
+          modulidan foydalanib, quyidagi funksiyalarni bajaring:
+          <ul class="nested-list">
+            <li>
+              <code>fs.readFileSync</code>
+              yordamida matn faylidan ma’lumotni o‘qish va ekranga chiqarish.
+            </li>
+            <li>
+              <code>fs.writeFileSync</code>
+              yordamida yangi fayl yaratish va unga "Salom, dunyo!"
+              matnini yozish.
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h1>3. Buffer Bilan Ishlash:</h1>
+      <ul>
+        <li>
+          Node.js yordamida 10 ta tasodifiy raqamdan iborat bo‘lgan array yarating va
+          ularni buffer formatida faylga yozing.
+        </li>
+        <li>
+          Yozilgan fayldan bufferni o‘qib, ma’lumotlarni matn sifatida ekranga chiqaradigan
+          kod yozing.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h1>4. <span>List</span></h1>
+      <div class="file-tree" aria-label="Loyiha fayllari">
+        <div class="folder open">
+          <span class="tree-icon folder-icon"></span>
+          <span class="tree-name">html</span>
+          <span class="tree-status modified">M</span>
+        </div>
+        <div class="folder open nested-folder">
+          <span class="tree-icon document-icon"></span>
+          <span class="tree-name">index.html</span>
+        </div>
+
+        <div class="folder open">
+          <span class="tree-icon folder-icon"></span>
+          <span class="tree-name">static</span>
+          <span class="tree-status modified">U</span>
+        </div>
+        <div class="folder open nested-folder">
+          <span class="tree-icon js-icon">JS</span>
+          <span class="tree-name">script.js</span>
+          <span class="tree-status untracked">U</span>
+        </div>
+        <div class="folder open nested-folder">
+          <span class="tree-icon ts-icon">TS</span>
+          <span class="tree-name">script.ts</span>
+          <span class="tree-status untracked">U</span>
+        </div>
+        <div class="folder open nested-folder">
+          <span class="tree-icon css-icon">3</span>
+          <span class="tree-name">style.css</span>
+        </div>
+
+        <div class="file-row">
+          <span class="tree-icon go-icon">∞</span>
+          <span class="tree-name">go.mod</span>
+        </div>
+        <div class="file-row">
+          <span class="tree-icon go-icon">∞</span>
+          <span class="tree-name">go.sum</span>
+        </div>
+        <div class="file-row">
+          <span class="tree-icon doc-icon">▧</span>
+          <span class="tree-name">golang-todo-app</span>
+        </div>
+        <div class="file-row">
+          <span class="tree-icon go-icon">∞</span>
+          <span class="tree-name">main.go</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,216 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090d27;
+  color: #f7f8ff;
+}
+
+.lesson {
+  min-height: 100vh;
+  padding: 10px 14px 40px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(36, 49, 115, 0.24), transparent 38%),
+    #090d27;
+  font-size: 19px;
+  line-height: 1.38;
+}
+
+section {
+  margin: 0 0 18px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h1 span {
+  color: #8290d6;
+  font-weight: 600;
+}
+
+ul {
+  margin: 0;
+  padding-left: 62px;
+}
+
+li {
+  margin: 0 0 8px;
+  padding-left: 2px;
+}
+
+.nested-list {
+  padding-left: 56px;
+  margin-top: 5px;
+}
+
+.nested-list li {
+  margin-bottom: 8px;
+}
+
+code {
+  color: #ff3939;
+  font-family: Consolas, "Courier New", monospace;
+  background: transparent;
+  font-weight: 700;
+}
+
+.file-tree {
+  width: 410px;
+  margin: 20px 0 0 14px;
+  background: #17191f;
+  border: 1px solid #252831;
+  padding: 6px 0 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  font-size: 16px;
+  line-height: 30px;
+}
+
+.folder,
+.file-row {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 10px;
+}
+
+.nested-folder {
+  padding-left: 48px;
+}
+
+.folder.open::before,
+.nested-folder::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  color: #6f9ed8;
+  border: 5px solid transparent;
+  border-top-color: #7d9dc7;
+  border-bottom: 0;
+  margin-top: 3px;
+}
+
+.nested-folder::before {
+  content: none;
+}
+
+.tree-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.folder-icon {
+  position: relative;
+  height: 14px;
+  border-radius: 2px;
+  background: #c99a20;
+  margin-top: 4px;
+}
+
+.folder-icon::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 5px;
+  left: 1px;
+  top: -4px;
+  border-radius: 2px 2px 0 0;
+  background: #e0a91f;
+}
+
+.document-icon {
+  color: #efcc3d;
+  font-size: 19px;
+}
+
+.document-icon::before {
+  content: "▧";
+}
+
+.js-icon {
+  background: #e9c318;
+  color: #1c1c1c;
+  font-size: 9px;
+}
+
+.ts-icon {
+  background: #3a74a9;
+  color: #e5f3ff;
+  font-size: 9px;
+}
+
+.css-icon {
+  color: #52a4f8;
+  background: #2678b9;
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-size: 11px;
+}
+
+.go-icon {
+  color: #4ea7e8;
+  border: 2px solid #4ea7e8;
+  border-radius: 50%;
+  line-height: 13px;
+  font-size: 12px;
+}
+
+.doc-icon {
+  color: #c7c9ce;
+  font-size: 18px;
+}
+
+.tree-name {
+  color: #d5d7dc;
+  font-weight: 600;
+}
+
+.tree-status {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.modified {
+  color: #d6c47b;
+}
+
+.untracked {
+  color: #6ab7dc;
+}
+
+@media (max-width: 700px) {
+  .lesson {
+    font-size: 16px;
+  }
+
+  ul {
+    padding-left: 28px;
+  }
+
+  .nested-list {
+    padding-left: 30px;
+  }
+
+  .file-tree {
+    width: min(410px, calc(100vw - 28px));
+  }
+}
